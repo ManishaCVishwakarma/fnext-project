@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration</title>
+    <link href="style1.css" rel="stylesheet" />
+</head>
+
+<body>
+    <form id="Form" onsubmit="return disply()">
+        <h1>Registration</h1>
+        
+        <div class="form-group">
+        <label for="f1">First Name</label>
+        <input type="text" id="f1" name="f1"><br>
+        </div>
+
+        <div class="form-group">
+        <label for="f2">Last Name</label>
+        <input type="text" id="f2" name="f2"><br>
+        </div>
+
+        <div class="form-group">
+        <label for="f3">Age</label>
+        <input type="number" id="f3" name="f3"><br>
+        </div>
+
+        <div class="form-group gender-group">
+            <label>Gender</label>
+            <input type="radio" id="male" name="gender" value="male">Male
+            <input type="radio" id="female" name="gender" value="female">female
+        </div>
+
+
+        <div class="form-group hobby-group">
+            <label>Hobby</label>
+            <input type="checkbox" id="hobby1" name="hobby" value="male">Coding
+            <input type="checkbox" id="hobby2" name="hobby" value="female">Reading
+            <input type="checkbox" id="hobby3" name="hobby" value="male">writing
+            <input type="checkbox" id="hobby4" name="hobby" value="female">Cooking
+            
+        </div>
+
+        <div class="form-group">
+            <label for="f7">City</label>
+            <select id="f7" name="f7">
+                <option value="pune">Pune</option>
+                <option value="mumbai">Mumbai</option>
+                <option value="satara">Satara</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="f3">UserId</label>
+            <input type="text" id="f8" name="f8"><br>
+            </div>
+
+
+        <div class="form-group">
+            <label for="f4">Password</label>
+            <input type="text" id="f4" name="f4"><br>
+        </div>
+        <div class="form-group">
+            <label for="f5">Confirm Password</label>
+            <input type="text" id="f5" name="f5"><br>
+        </div>
+
+
+        <div class="form-group">
+            <label for="dob">Date of Birth</label>
+            <input type="date" id="dob" name="dob" required>
+        </div>
+
+        <div class="form-group">
+            <label for="today">Today's Date</label>
+            <input type="date" id="today" name="today" required>
+        </div>
+
+        <div class="form-group">
+            <label for="salary">Salary</label>
+            <input type="number" id="salary" name="salary" >
+        </div>
+
+        <button type="submit">Ok</button>
+    </form>
+
+    <script>
+    function disply() {
+        var firstName = document.getElementById('f1').value;
+        var lastName = document.getElementById('f2').value;
+        var age = document.getElementById('f3').value;
+        var gender = document.querySelector('input[name="gender"]:checked');
+        var password = document.getElementById('f4').value;
+        var confirmPassword = document.getElementById('f5').value;
+        var userId = document.getElementById('f8').value;
+        var dobStr = document.getElementById('dob').value;
+        var todayStr = document.getElementById('today').value;
+        var salary = document.getElementById('salary').value;
+
+        if (!firstName.match(/^[A-Za-z]+$/)) {
+            alert("First Name should contain only letters.");
+            return false;
+        }
+
+        if (!lastName.match(/^[A-Za-z]+$/)) {
+            alert("Last Name should contain only letters.");
+            return false;
+        }
+
+        if (age < 18 || age > 50) {
+            alert("Age should be between 18 and 50.");
+            return false;
+        }
+
+        if (!gender) {
+            alert("Please select your gender.");
+            return false;
+        }
+
+        var hobbies = document.querySelectorAll('input[name="hobby"]:checked');
+        if (hobbies.length === 0) {
+            alert("Please select at least one hobby.");
+            return false;
+        }
+
+        if (!password.match(/^[a-zA-Z0-9@$]{6,}$/)) {
+            alert("Password must be at least 6 characters long and contain letters, numbers, or @, $.");
+            return false;
+        }
+
+        if (password !== confirmPassword) {
+            alert("Passwords do not match.");
+            return false;
+        }
+
+        if (!userId.match(/^[a-zA-Z0-9_@$]{6,}$/)) {
+            alert("UserId must be at least 6 characters long and contain letters, numbers, or _@$");
+            return false;
+        }
+
+        // Validate DOB and Today's date
+        if (!dobStr.match(/^\d{4}-\d{2}-\d{2}$/)) {
+            alert("Please enter a valid Date of Birth in YYYY-MM-DD format.");
+            return false;
+        }
+
+        if (!todayStr.match(/^\d{4}-\d{2}-\d{2}$/)) {
+            alert("Please enter a valid Today's Date in YYYY-MM-DD format.");
+            return false;
+        }
+
+        if (salary === "") {
+            alert("Salary cannot be empty.");
+            return false;
+        }
+
+        if (!salary.match(/^[1-9][0-9]*$/)) {
+            alert("Salary must be a positive number.");
+            return false;
+        }
+
+        alert(`Form submitted successfully! \nName: ${firstName} ${lastName} \nAge: ${age}`);
+        return true;
+    }
+</script>
+</body>
+</html>
